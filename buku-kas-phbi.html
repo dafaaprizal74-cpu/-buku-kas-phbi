@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buku Kas PHBI — Masjid Jami Al-Ishlah</title>
+<style>
+:root{--green:#176b4b;--deep:#104b37;--mint:#eaf5ef;--gold:#c49a42;--ink:#1c2b25;--muted:#68776f;--line:#e2eae5;--bg:#f5f8f6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+header{background:linear-gradient(120deg,var(--deep),#23815b);color:white;padding:25px max(18px,calc((100% - 1180px)/2))}
+header .tag{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#cde9d9}h1{margin:5px 0;font-size:clamp(22px,4vw,32px)}header p{margin:4px 0;color:#e2f3e9}
+main{max-width:1180px;margin:22px auto;padding:0 16px}.notice{background:#fff8e8;border:1px solid #f0dfb6;padding:12px 14px;border-radius:12px;color:#76591d;margin-bottom:16px;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.card,.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:0 3px 12px #1231}
+.metric{font-size:12px;color:var(--muted)}.amount{font-size:clamp(18px,3vw,25px);font-weight:750;margin-top:5px}.green{color:var(--green)}.red{color:#b43c35}
+.tabs{display:flex;gap:8px;overflow:auto;margin:14px 0}.tab,button{border:0;border-radius:10px;padding:10px 14px;background:var(--mint);color:var(--deep);font-weight:650;cursor:pointer;white-space:nowrap}.tab.active,button.primary{background:var(--green);color:white}.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.panel h2{font-size:18px;margin:0 0 14px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}input,select,textarea{width:100%;padding:10px;border:1px solid #d5e0d9;border-radius:9px;background:white;color:var(--ink);font:inherit}input:focus,select:focus{outline:2px solid #b7dfc8;border-color:var(--green)}.full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:640px}th,td{text-align:left;padding:10px 9px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:650;background:#f8fbf9}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}.pill{padding:3px 8px;border-radius:30px;font-size:11px;background:var(--mint);color:var(--green)}.bar{height:10px;background:#e9f0eb;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;background:var(--green);width:0}.muted{color:var(--muted);font-size:12px}.hidden{display:none}.section{margin-top:14px}.budgetrow{display:grid;grid-template-columns:1fr auto;gap:5px;padding:10px 0;border-bottom:1px solid var(--line)}.budgetrow strong{font-size:13px}.budgetrow .sub{grid-column:1/-1}.empty{text-align:center;color:var(--muted);padding:24px}.danger{background:#fff0ef;color:#a62d28}.smallbtn{padding:6px 9px;font-size:12px}
+@media(max-width:800px){.cards{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}}@media(max-width:460px){.formgrid{grid-template-columns:1fr}.full{grid-column:auto}}
+@media print{header{padding:15px;background:white;color:#111;border-bottom:2px solid #176b4b}header p,header .tag{color:#333}.notice,.tabs,.formpanel,.actions,.no-print{display:none!important}body{background:white}.card,.panel{box-shadow:none;break-inside:avoid}main{max-width:none;margin:8px auto}.layout{display:block}.panel{margin-bottom:12px}}
+</style>
+</head>
+<body>
+<header><div class="tag">Sistem Administrasi Kegiatan</div><h1>Buku Kas PHBI</h1><p>Masjid Jami Al-Ishlah · Kampung Ciutara RW 08</p><p>Isra Mi’raj 1448 H</p></header>
+<main>
+<div class="notice"><b>Catatan penyimpanan:</b> versi ini menyimpan data di browser/perangkat yang sedang digunakan (localStorage). Data belum tersinkron antarperangkat dan belum menjadi database online. Ekspor cadangan JSON secara berkala.</div>
+<div class="cards">
+ <div class="card"><div class="metric">Total Pemasukan Uang</div><div class="amount green" id="income">Rp0</div></div>
+ <div class="card"><div class="metric">Total Pengeluaran</div><div class="amount red" id="expense">Rp0</div></div>
+ <div class="card"><div class="metric">Saldo Kas</div><div class="amount" id="balance">Rp0</div></div>
+ <div class="card"><div class="metric">Target RAB</div><div class="amount" id="target">Rp7.950.000</div><div class="bar"><span id="progress"></span></div><div class="muted" id="progressText">0% dari target</div></div>
+</div>
+<div class="tabs no-print">
+<button class="tab active" data-tab="dashboard">Ringkasan</button><button class="tab" data-tab="transactions">Transaksi</button><button class="tab" data-tab="budget">RAB</button><button class="tab" data-tab="report">Laporan</button>
+</div>
+<section id="dashboard" class="tabpage">
+ <div class="layout">
+  <div class="panel"><h2>Ringkasan kegiatan</h2><div id="categorySummary"></div></div>
+  <div class="panel"><h2>Realisasi anggaran</h2><div id="budgetSummary"></div></div>
+ </div>
+</section>
+<section id="transactions" class="tabpage hidden">
+ <div class="layout">
+  <div class="panel formpanel">
+   <h2>Tambah transaksi</h2>
+   <form id="txForm"><div class="formgrid">
+    <div><label>Tanggal</label><input type="date" id="date" required></div>
+    <div><label>Jenis transaksi</label><select id="type"><option value="in">Pemasukan</option><option value="out">Pengeluaran</option><option value="goods">Donasi barang</option></select></div>
+    <div><label>Kategori</label><select id="category"></select></div>
+    <div><label>Nominal (Rp)</label><input type="number" id="amount" min="0" step="1000" placeholder="0"></div>
+    <div class="full"><label>Keterangan / nama donatur / barang</label><input id="description" required placeholder="Contoh: Swadaya RT 19"></div>
+    <div class="full"><label>Nomor bukti / catatan (opsional)</label><input id="proof" placeholder="Contoh: KWT-001 / nota toko"></div>
+   </div><div class="actions"><button class="primary" type="submit">Simpan transaksi</button><button type="reset">Bersihkan</button></div></form>
+   <p class="muted">Untuk donasi barang, isi jumlah pada nominal bila ingin mencatat nilai taksiran; nilainya tidak dihitung ke saldo kas.</p>
+  </div>
+  <div class="panel"><h2>Daftar transaksi</h2><div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Jenis</th><th>Keterangan</th><th class="num">Nominal</th><th></th></tr></thead><tbody id="txRows"></tbody></table></div></div>
+ </div>
+</section>
+<section id="budget" class="tabpage hidden"><div class="panel"><h2>Rencana Anggaran Biaya (RAB)</h2><div class="tablewrap"><table><thead><tr><th>No.</th><th>Uraian</th><th class="num">Anggaran</th><th class="num">Realisasi</th><th class="num">Sisa</th></tr></thead><tbody id="budgetRows"></tbody><tfoot><tr><th colspan="2">TOTAL</th><th class="num" id="budgetTotal"></th><th class="num" id="actualTotal"></th><th class="num" id="remainingTotal"></th></tr></tfoot></table></div></div></section>
+<section id="report" class="tabpage hidden"><div class="panel"><h2>Laporan keuangan PHBI</h2><p id="reportPeriod" class="muted">Rekap seluruh transaksi</p><div class="tablewrap"><table><tbody id="reportRows"></tbody></table></div><div class="actions no-print"><button class="primary" onclick="window.print()">Cetak / Simpan PDF</button><button id="csvBtn">Unduh CSV</button><button id="backupBtn">Cadangkan JSON</button><label class="tab" for="restoreFile">Pulihkan JSON</label><input id="restoreFile" type="file" accept="application/json" hidden></div></div></section>
+</main>
+<script>
+const RAB=[
+["Proposal",200000],["Amplop (4 dus)",100000],["Besek kosong",200000],["Snack box",1250000],["Besek isi",1500000],["Penceramah",1000000],["Qori",300000],["Banner",250000],["Dekorasi",500000],["Ustadz setempat",600000],["Marbot (3 orang)",150000],["Rokok + kopi",800000],["Air mineral (18 dus)",200000],["MC",100000],["Sound system",800000]
+];
+const CATS={in:["Donatur khusus","Swadaya RT 19","Swadaya RT 20","Swadaya RT 21","Swadaya RT 22","Proposal pra-usaha","Donasi lainnya"],out:["Proposal","Amplop","Besek kosong","Snack box","Besek isi","Penceramah","Qori","Banner","Dekorasi","Ustadz setempat","Marbot","Rokok + kopi","Air mineral","MC","Sound system","Pengeluaran lainnya"],goods:["Donasi barang / konsumsi","Perlengkapan","Lainnya"]};
+const KEY="phbi_al_ishlah_v1";let data=JSON.parse(localStorage.getItem(KEY)||'{"transactions":[]}');
+const rupiah=n=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n||0);
+const el=id=>document.getElementById(id);const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
+function categories(){el("category").innerHTML=CATS[el("type").value].map(x=>`<option>${x}</option>`).join("")}
+function totals(){let t=data.transactions;let inc=t.filter(x=>x.type==="in").reduce((a,x)=>a+x.amount,0),out=t.filter(x=>x.type==="out").reduce((a,x)=>a+x.amount,0),goods=t.filter(x=>x.type==="goods").reduce((a,x)=>a+x.amount,0);el("income").textContent=rupiah(inc);el("expense").textContent=rupiah(out);el("balance").textContent=rupiah(inc-out);el("target").textContent=rupiah(7950000);let p=Math.min(100,inc/7950000*100);el("progress").style.width=p+"%";el("progressText").textContent=p.toFixed(1)+"% dari target · Donasi barang (nilai taksiran): "+rupiah(goods);
+let cats=[...new Set(t.filter(x=>x.type==="in").map(x=>x.category))];el("categorySummary").innerHTML=cats.length?cats.map(c=>`<div class="budgetrow"><strong>${c}</strong><b>${rupiah(t.filter(x=>x.type==="in"&&x.category===c).reduce((a,x)=>a+x.amount,0))}</b></div>`).join(""):'<div class="empty">Belum ada pemasukan.</div>';
+let act=t.filter(x=>x.type==="out").reduce((a,x)=>a+x.amount,0);el("budgetSummary").innerHTML=`<p>Anggaran: <b>${rupiah(7950000)}</b></p><p>Pengeluaran aktual: <b>${rupiah(act)}</b></p><div class="bar"><span style="width:${Math.min(100,act/7950000*100)}%"></span></div><p class="muted">${(act/7950000*100).toFixed(1)}% anggaran terpakai</p>`;
+}
+function render(){totals();let t=[...data.transactions].sort((a,b)=>b.date.localeCompare(a.date));el("txRows").innerHTML=t.length?t.map(x=>`<tr><td>${x.date}</td><td><span class="pill">${x.type==="in"?"Masuk":x.type==="out"?"Keluar":"Barang"}</span></td><td>${esc(x.description)}<div class="muted">${esc(x.category)} · ${esc(x.proof||"Tanpa nomor bukti")}</div></td><td class="num">${rupiah(x.amount)}</td><td><button class="smallbtn danger" onclick="removeTx('${x.id}')">Hapus</button></td></tr>`).join(""):'<tr><td colspan="5" class="empty">Belum ada transaksi.</td></tr>';
+let actual=RAB.map(([name])=>data.transactions.filter(x=>x.type==="out"&&(x.category.toLowerCase().includes(name.toLowerCase())||name.toLowerCase().includes(x.category.toLowerCase()))).reduce((a,x)=>a+x.amount,0));
+el("budgetRows").innerHTML=RAB.map(([n,b],i)=>`<tr><td>${i+1}</td><td>${n}</td><td class="num">${rupiah(b)}</td><td class="num">${rupiah(actual[i])}</td><td class="num">${rupiah(b-actual[i])}</td></tr>`).join("");
+el("budgetTotal").textContent=rupiah(RAB.reduce((a,x)=>a+x[1],0));el("actualTotal").textContent=rupiah(actual.reduce((a,x)=>a+x,0));el("remainingTotal").textContent=rupiah(RAB.reduce((a,x)=>a+x[1],0)-actual.reduce((a,x)=>a+x,0));
+let inc=data.transactions.filter(x=>x.type==="in").reduce((a,x)=>a+x.amount,0),out=data.transactions.filter(x=>x.type==="out").reduce((a,x)=>a+x.amount,0),g=data.transactions.filter(x=>x.type==="goods").reduce((a,x)=>a+x.amount,0);
+el("reportRows").innerHTML=[["Total pemasukan uang",rupiah(inc)],["Total pengeluaran uang",rupiah(out)],["Saldo kas",rupiah(inc-out)],["Donasi barang (nilai taksiran)",rupiah(g)],["Jumlah transaksi",t.length]].map(x=>`<tr><th>${x[0]}</th><td class="num">${x[1]}</td></tr>`).join("");}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+window.removeTx=id=>{if(confirm("Hapus transaksi ini?")){data.transactions=data.transactions.filter(x=>x.id!==id);save();render()}};
+el("type").onchange=categories;el("date").value=new Date().toISOString().slice(0,10);categories();
+el("txForm").onsubmit=e=>{e.preventDefault();let type=el("type").value,amount=Number(el("amount").value||0);if(type!=="goods"&&amount<=0){alert("Nominal harus lebih dari nol.");return}data.transactions.push({id:crypto.randomUUID(),date:el("date").value,type,category:el("category").value,amount,description:el("description").value,proof:el("proof").value});save();e.target.reset();el("date").value=new Date().toISOString().slice(0,10);categories();render()};
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll(".tabpage").forEach(x=>x.classList.add("hidden"));el(b.dataset.tab).classList.remove("hidden")});
+el("csvBtn").onclick=()=>{let rows=[["Tanggal","Jenis","Kategori","Keterangan","Nominal","Bukti"],...data.transactions.map(x=>[x.date,x.type,x.category,x.description,x.amount,x.proof])];let csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");download("laporan-phbi.csv",csv,"text/csv")};
+el("backupBtn").onclick=()=>download("cadangan-buku-kas-phbi.json",JSON.stringify(data,null,2),"application/json");
+el("restoreFile").onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.transactions))throw Error();data=d;save();render();alert("Cadangan berhasil dipulihkan.")}catch{alert("File cadangan tidak valid.")}};
+function download(name,content,type){let a=document.createElement("a"),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+render();
+</script></body></html>
